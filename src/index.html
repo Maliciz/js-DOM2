@@ -3,23 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Gallery M.BALLA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <title>Галерея фотографій</title>
 </head>
 <body>
-    <header>
-        <h1>FOTO IMAGE LIST</h1>
-    </header>
-    <main>
-        <div id="gallery" class="gallery"></div>
-        <div class="buttons">
-            <button id="loadMore">Завантажити ще 4 картинки</button>
-            <button id="clearGallery">Очистити галерею</button>
-            <button id="removeLast">Видалити останню картинку</button>
-            <button id="reverseGallery">Перевернути галерею</button>
-            <button id="shuffleGallery">Перемішати галерею</button>
+
+    <div class="container">
+        <header>
+            <h1>GALLERY <span class="highlight">M.BALLA</span></h1>
+            <p class="subtitle">Інтерактивна колекція фотографій</p>
+        </header>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="loadMore">
+                <i class="fas fa-cloud-download-alt"></i> Завантажити ще
+            </button>
+            <button class="btn btn-secondary" id="shuffleGallery">
+                <i class="fas fa-random"></i> Перемішати
+            </button>
+            <button class="btn btn-secondary" id="reverseGallery">
+                <i class="fas fa-exchange-alt"></i> Реверс
+            </button>
+            <button class="btn btn-warning" id="removeLast">
+                <i class="fas fa-minus-circle"></i> Видалити ост.
+            </button>
+            <button class="btn btn-danger" id="clearGallery">
+                <i class="fas fa-trash-alt"></i> Очистити
+            </button>
         </div>
-    </main>
+
+        <div id="loader" class="loader hidden"></div>
+
+        <div id="gallery" class="gallery-grid"></div>
+    </div>
+
+    <div id="modal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="caption"></div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
